@@ -13,6 +13,7 @@
   <section class="hero">
     <img src="assets/snug-logo.png" alt="Snug logo">
     <h1>Snug</h1>
+    <video class="promo" src="assets/snug-promo.mp4" poster="assets/snug-promo.jpg" muted loop playsinline controls preload="metadata" aria-label="Snug in action: a home screen full of tiny app icons, adding a Snug widget and picking its apps in sections">A short silent demo: home-screen widgets full of tiny app icons, and how to set one up.</video>
     <p>Tiny app icons in home-screen widgets, so lots of apps fit in the space of a few. Make 2 widgets free, or as many as you like with Pro (free for now), each with its own apps, order, size and look, with notification badges. Works with the home screen you already have. No ads, ever.</p>
     <a class="play-badge" href="https://play.google.com/store/apps/details?id=dev.alx.snug"><img src="assets/google-play-badge.png" alt="Get Snug on Google Play" width="200" height="77"></a>
   </section>
@@ -25,5 +26,7 @@
   </div>
   <footer>Questions or problems: 0x2alx@proton.me<br><small>Google Play and the Google Play logo are trademarks of Google LLC.</small></footer>
 </div>
+<script>/* play the silent demo unless the visitor asked for less motion or less data; the poster and controls stay either way */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData) document.querySelector(".promo").play().catch(() => {});</script>
 </body>
 </html>
